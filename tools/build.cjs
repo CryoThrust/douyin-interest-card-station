@@ -3,33 +3,10 @@ const fs = require('node:fs')
 const { parse } = require('marked')
 const read = (path) => fs.readFileSync(path, 'utf8')
 const chapters = [
-  [
-    'first',
-    '01',
-    '01-first',
-    '点亮三颗星，做一封自己的信',
-    [
-      ['practice', '换一句祝福'],
-      ['talk', '第 02 课 · 和 AI 对话'],
-    ],
-  ],
-  [
-    'talk',
-    '02',
-    '02-talk',
-    '怎么跟 AI 说，才能做出能点的网页？',
-    [
-      ['a1', 'A · 做兴趣卡'],
-      ['b1', 'B · 做小站'],
-    ],
-  ],
-  ['a1', 'A1', 'a1-card', '兴趣卡怎么做？先设计卡面和落地页', [['a2', 'A2 · 看手机预览']]],
-  ['a2', 'A2', 'a2-preview', '把兴趣卡放进练习项目，用手机验收', [['publish', '第 03 课 · 检查投稿条件']]],
-  ['b1', 'B1', 'b1-cats', '跟 AI 做猫旅馆，从九宫格到 20 关', [['b2', 'B2 · 了解小站适配']]],
-  ['b2', 'B2', 'b2-station', '抖音小站怎么做？从网页到预览、打包', [['b3', 'B3 · 全流程、提质与配套 Skill']]],
-  ['b3', 'B3', 'b3-station-pro', '抖音小站全流程、质量提升与配套 Skill', [['publish', '第 03 课 · 检查投稿条件']]],
-  ['publish', '03', '03-publish', '投稿前检查什么？怎样确认作品已公开？', [['help', '遇到问题怎么问']]],
-  ['help', '问答', '04-help', '找不到文件、图片不显示、预览没更新', [['practice', '练习写给 AI 的话']]],
+  ['first', '01', 'step1-play', '先玩 1 分钟，看懂你要做什么', [['ai', '第 2 步 · 下载素材和 Skill 让 AI 做']]],
+  ['ai', '02', 'step2-ai', '下载素材和 Skill，直接让 AI 帮你做', [['station', '第 3 步 · 抖音小站全流程与提质']]],
+  ['station', '03', 'step3-station', '抖音小站全流程 + 怎么把作品做好', [['help', '第 4 步 · 卡住了怎么跟 AI 说']]],
+  ['help', '04', 'step4-help', '做错了、卡住了，怎么跟 AI 说？', [['practice', '练一练，改一句发给 AI']]],
 ]
 const articles = chapters
   .map(([id, num, slug, title, next]) => {
@@ -70,11 +47,8 @@ const envelope =
   letter.slice(letter.indexOf('<path d="M70 200'), letter.indexOf('</svg>')) +
   '</svg>'
 const library = [
-  ['letter.html', '生日信 · 试做与保存'],
-  ['night-cats/learn.html', '猫旅馆 · 七轮 AI 对话'],
-  ['night-cats/docs/atlas.jpg', '动作图鉴 · 查 72 张小猫图'],
-  ['https://github.com/CryoThrust/night-cats', '原图与制作脚本 · 下载 PNG'],
-  ['https://github.com/CryoThrust/douyin-interest-card-station/tree/main/skills', '开源 Skill · 下载制作与提质工作流'],
+  ['https://oakai.asia/rr-card/guide/douyin-course.zip', '整套教程、源码和 Skill 下载'],
+  ['https://github.com/CryoThrust/douyin-interest-card-station/tree/main/skills', '开源 Skill · 抖音小站制作说明书'],
   ['https://developer.open-douyin.com/interest-cards', '官方入口 · 抖音兴趣卡'],
   ['https://creator.douyin.com/doubridge/portal/guide', '官方指引 · 抖音小站'],
 ]
