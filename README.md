@@ -68,4 +68,4 @@
 
 原创教程、示例代码和随附图片按 [MIT 许可](LICENSE) 提供。修改教材时编辑 `lessons/` 和 `tools/home.html`。仅重新生成课本需要 Node.js 与 `marked` 17，在仓库根目录执行 `node tools/build.cjs`。
 
-![Y · AI 实战圈](media/community-banner.png)
+![小 Y 的 AI 实战圈](media/community-banner.png)
