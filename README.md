@@ -67,3 +67,5 @@
 绒绒卡铺维护的非官方中文教程。2026 年 12 月 31 日核对平台说明。已验证浏览器课本与网页案例，未在抖音真机或投稿流程中验证。课程 ZIP 仅供学习，不可直接作为平台投稿包。本人授权、同步、上传和提交请分别核对。
 
 原创教程、示例代码和随附图片按 [MIT 许可](LICENSE) 提供。修改教材时编辑 `lessons/` 和 `tools/home.html`。仅重新生成课本需要 Node.js 与 `marked` 17，在仓库根目录执行 `node tools/build.cjs`。
+
+![Y · AI 实战圈](media/community-banner.png)
