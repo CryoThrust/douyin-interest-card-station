@@ -25,6 +25,7 @@
 | A2 | [把卡放进练习项目，检查手机预览](lessons/a2-preview.md) | 从项目、同步、校验到预览，知道哪一步改了线上内容 |
 | B1 | [用 AI 做找猫游戏，从九宫格到 20 关](lessons/b1-cats.md) | 用素材和七轮对话设计出第 21 关 |
 | B2 | [抖音小站怎么做，怎样预览和打包](lessons/b2-station.md) | 能分别验证从推荐页进入和单独打开详情页 |
+| B3 | [抖音小站全流程、质量提升与配套 Skill](lessons/b3-station-pro.md) | 掌握全流程、五项质量要点并安装 `skills/` |
 | 03 | [投稿前检查，提交后看状态](lessons/03-publish.md) | 分清试玩、上传、投稿和公开可见 |
 | 问答 | [网页打不开、素材丢了、预览不更新怎么办](lessons/04-help.md) | 用操作步骤和实际结果把问题说清楚 |
 
@@ -54,6 +55,7 @@
 | `night-cats/learn.html` | 七轮 AI 对话和出题练习 |
 | `night-cats/assets/` | 72 张猫图、2 张空底图，配合[动作图鉴](night-cats/docs/atlas.jpg)使用 |
 | `night-cats/levels.js` | 20 关出题表，决定每关要找什么 |
+| `skills/` | 开源工作流 Skill（`douyin-game-studio` 与 `douyin-station-lab`），可复制到本地 AI 工具直接使用 |
 
 想让 AI 从空白开始做猫旅馆，另取[不含成品代码的练习包](https://oakai.asia/rr-card/guide/night-cats-starter.zip)。想看原图与制作过程，打开[猫旅馆美术和源码仓库](https://github.com/CryoThrust/night-cats)。想研究兴趣卡工程，打开[生日信组件与测试](https://github.com/CryoThrust/three-star-letter)。
 

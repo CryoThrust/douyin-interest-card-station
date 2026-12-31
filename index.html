@@ -1060,6 +1060,135 @@
 <h3>第五步　选择是否上传测试</h3>
 <p>仅在你确认目标账号、草稿、版本和素材权利后，才让 AI 上传指定版本用于真机预览。已有上传成功的同一版本，优先复用。上传后分别查看包处理结果和首屏审核状态。如果工具支持当前版本扫码预览，用本人手机检查边角、切后台、返回详情和最后一关重玩。要公开投稿，再按第 3 课逐项确认。</p>
 <p><a rel="noopener" target="_blank" href="https://creator.douyin.com/doubridge/portal/guide">小站官方指引</a> · <a rel="noopener" target="_blank" href="https://creator.douyin.com/doubridge">小站门户</a> · <a rel="noopener" target="_blank" href="https://github.com/CryoThrust/night-cats">找猫网页源码与原图</a></p>
+<nav class="next"><a href="#lessons">目录 ↑</a><a href="#b3">B3 · 全流程、提质与配套 Skill →</a></nav></article></details>
+<details class="chapter" id="b3"><summary><span class="num">B3</span>抖音小站全流程、质量提升与配套 Skill</summary><article class="lesson"><p>这节课把前面两节的网页原型往真实上线再推进一步：说清楚<strong>抖音小站是什么</strong>、<strong>从想法到投稿的完整步骤</strong>、<strong>怎么把体验做扎实</strong>，并附上我们自己在用的两套开源 Skill。</p>
+<h3>一、抖音小站是什么？</h3>
+<p><strong>抖音小站</strong>是抖音信息流里的竖屏互动内容形态。它和普通短视频、传统小程序有两个主要区别：</p>
+<ol>
+<li><strong>推荐页直接可点</strong>：用户刷到时不用先跳转加载，在信息流里就能点一下看到结果。</li>
+<li><strong>两段式结构（推荐页 + 详情页）</strong>：推荐页（Feed）负责轻量交互和吸引试玩，点平台主按钮进入详情页后，承接同一局进度并展开完整玩法（支持拖拽、画线、长按等复杂手势）。</li>
+</ol>
+<h3>二、抖音小站制作与发布全流程</h3>
+<p>实际制作一个抖音小站作品，按下面七步推进，每一步都有明确的检查点：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+<th>工具 / 命令</th>
+<th>完成标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="步骤">1. 选型与体验草图</td>
+<td data-label="做什么">确定玩家第一下点什么、怎么改错、凭什么再来一局</td>
+<td data-label="工具 / 命令">手写 <code>UX.md</code> 或草图</td>
+<td data-label="完成标准">用一句话能说清玩法里的“选择与后果”</td>
+</tr>
+<tr>
+<td data-label="步骤">2. 起工程 / 转换</td>
+<td data-label="做什么">生成带 <code>dy</code> SDK 的竖屏模板，或把网页原型迁入工程</td>
+<td data-label="工具 / 命令"><code>douyin-interact-bridge-cli template</code></td>
+<td data-label="完成标准">工程内已有 <code>.dy/dy.d.ts</code> 与安全区适配</td>
+</tr>
+<tr>
+<td data-label="步骤">3. 工程校验</td>
+<td data-label="做什么">检查目录结构、资源大小、接口与配置规范</td>
+<td data-label="工具 / 命令"><code>douyin-interact-bridge-cli check</code></td>
+<td data-label="完成标准">无 <code>errors</code>，产物生成在 build 目录</td>
+</tr>
+<tr>
+<td data-label="步骤">4. 本地自检与试玩</td>
+<td data-label="做什么">无头浏览器检查首屏就绪、画面与报错，再用模拟器试玩</td>
+<td data-label="工具 / 命令"><code>douyin-interact-bridge-cli preview</code></td>
+<td data-label="完成标准">推荐流进入详情、冷开详情均正常，无报错</td>
+</tr>
+<tr>
+<td data-label="步骤">5. 上传与首屏审核</td>
+<td data-label="做什么">打包上传草稿，提交同版本首屏截图做样式审核</td>
+<td data-label="工具 / 命令"><code>douyin-interact-bridge-cli upload</code></td>
+<td data-label="完成标准">返回 <code>task_id</code> 与版本，首屏审核通过</td>
+</tr>
+<tr>
+<td data-label="步骤">6. 真机扫码预览</td>
+<td data-label="做什么">用本人手机在抖音内实际试玩，查边缘触控、切页和声音</td>
+<td data-label="工具 / 命令"><code>douyin-interact-bridge-cli real-device-preview</code></td>
+<td data-label="完成标准">真机切后台、返回、低电量或慢网下无异常</td>
+</tr>
+<tr>
+<td data-label="步骤">7. 确认投稿与审核</td>
+<td data-label="做什么">在小站发布页填标题、封面并提交审核</td>
+<td data-label="工具 / 命令"><code>douyin-interact-bridge-cli publish</code> / <code>status</code></td>
+<td data-label="完成标准">注意：<strong>每个互动内容只投稿一次</strong>，投稿后不再更新</td>
+</tr>
+</tbody></table></div>
+<h3>三、怎么提升自己的作品质量？</h3>
+<p>做完十多款抖音小站互动内容后，最影响玩家是否玩下去、是否进详情、以及能否顺利过审的，主要是下面五件事：</p>
+<h3>1. 开工前先答出三句话，保证“有区分度”</h3>
+<p>动手写代码前，先用具体动作回答这三句：</p>
+<ul>
+<li><strong>第一下做什么？</strong>（不靠长段文字说明，看第一眼就知道点哪里）</li>
+<li><strong>第二下为什么换个做法？</strong>（同样一局，随便玩和认真玩要有看得出来的差异。比如《一笔修车铺》里“画得不圆也能跑”是容错，但若怎么画都能过关，玩家就会觉得没区别）</li>
+<li><strong>明天回来能多做什么？</strong>（是否有解锁、配方升级或新关卡改变下一局的选择）</li>
+</ul>
+<h3>2. 严格区分推荐页与详情页的手势</h3>
+<ul>
+<li><strong>推荐页只用独立单击</strong>：不要在推荐流里做滑动、拖拽、画线或长按判定，否则用户一滑就会划走视频。</li>
+<li><strong>首屏文字引导进详情</strong>：只要详情页包含复杂手势，推荐页首屏必须在安全区留白处用短句引导（例如「点「进入详情」，亲手画路线」），使用平台原生主按钮进详情，不要自己画假按钮或遮罩。</li>
+</ul>
+<h3>3. 把触控、提示位置和防穿透做准</h3>
+<ul>
+<li><strong>提示放在视线附近</strong>：测试脚本读到信号只需 0.1 秒左右，但真人眼睛从操作区移到远处提示会来不及。把危险或时机提示放在玩家正盯着的区域旁边，并对照“盲按 / 固定节奏按 / 看信号按”三种结果来调难度。</li>
+<li><strong>画图与点击用同一套坐标换算</strong>：分别在推荐流和详情页两种尺寸的底部、边缘（高度 80%～95% 处）实测点击，防止切进详情后下半屏点不动。</li>
+<li><strong>按钮防抖与新局防穿透分开</strong>：重开按钮自身用较短防抖（约 160ms），切入新局后单独加一小段棋盘锁定（约 230ms），避免用单一过长的冷却吞掉正常快点，也防止手指抬起时误触下一局。</li>
+<li><strong>静音也能玩</strong>：关掉声音时，靠轮廓、裂纹、高亮或数值变化依然能看懂操作结果。</li>
+</ul>
+<h3>4. 独立制作封面，控制首屏资源体积</h3>
+<ul>
+<li><strong>封面单独构图</strong>：不要拿游戏运行截图直接套字当封面。围绕玩家能做到的关键一刻单独构图，同时检查 <strong>9:16 定稿</strong> 与 <strong>3:4 裁切预览</strong>，让没玩过的人一眼看懂“我能动哪里、目标是什么”。</li>
+<li><strong>控制首屏图片内存</strong>：不要把原画尺寸直接塞进首屏，只预加载当前界面和第一关需要的素材并转为压缩格式（实测优化后可将开局图片内存从 40+ MiB 压到 15 MiB 以内）。</li>
+</ul>
+<h3>5. 交付前按“四类证据”和两条路径自查</h3>
+<p>把四种验证分开记录，不拿脚本通过代替真人试玩：</p>
+<ul>
+<li><strong>脚本</strong>：证明指定规则和随机种子下可解、不死循环。</li>
+<li><strong>模拟器</strong>：证明当前打包版本在推荐页与详情页两条路径下有响应。</li>
+<li><strong>真人试玩</strong>：检查看不懂、点不准、听不清和切后台后的表现。</li>
+<li><strong>线上数据</strong>：看推荐流有效曝光进详情的比例、完成一次操作和次日回访。</li>
+</ul>
+<p>每次改完交付前，务必同时测<strong>从推荐页带进度进详情</strong>和<strong>直接冷启动打开详情页</strong>，并在切页、暂停和重开时停掉上一局残留音效、清空触摸状态。</p>
+<h3>四、使用我们开源的配套 Skill</h3>
+<p>为了让你用 AI 编程工具（如 Codex、Antigravity、Claude Code）时少踩上面的坑，我们把工作室日常使用的两套完整 Skill 一并开源在了本仓库的 <code>skills/</code> 目录下：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Skill 名称</th>
+<th>所在目录</th>
+<th>适合什么时候用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Skill 名称"><strong>douyin-game-studio</strong></td>
+<td data-label="所在目录"><a rel="noopener" target="_blank" href="skills/douyin-game-studio/SKILL.md">skills/douyin-game-studio</a></td>
+<td data-label="适合什么时候用">按完整流程新做一款竖屏原创游戏、调手感、UX 评测、独立封面与交接归档</td>
+</tr>
+<tr>
+<td data-label="Skill 名称"><strong>douyin-station-lab</strong></td>
+<td data-label="所在目录"><a rel="noopener" target="_blank" href="skills/douyin-station-lab/SKILL.md">skills/douyin-station-lab</a></td>
+<td data-label="适合什么时候用">检查本机环境（<code>scripts/doctor.py</code>）、选品拆解、成本与漏斗复盘、提交前检查</td>
+</tr>
+</tbody></table></div>
+<h3>怎么安装到自己的 AI 工具里</h3>
+<p>从 <a rel="noopener" target="_blank" href="https://github.com/CryoThrust/douyin-interest-card-station">GitHub 仓库</a> 下载或克隆后，把 <code>skills/douyin-game-studio</code> 和 <code>skills/douyin-station-lab</code> 两个文件夹复制到你本地的技能目录即可：</p>
+<ul>
+<li><strong>Antigravity / 通用 Agents</strong>：放到 <code>~/.agents/skills/</code></li>
+<li><strong>Codex</strong>：放到 <code>~/.codex/skills/</code></li>
+</ul>
+<p>放好后，在对话框里直接用一句话调用即可，例如：</p>
+<div class="prompt"><pre>请读取 douyin-game-studio 技能，帮我检查当前目录的抖音小站工程，先按推荐流和详情页两条路径列出需要修改的地方，暂不上传。
+</pre><button class="copy">复制这段话</button></div>
+<div class="prompt"><pre>请先运行 douyin-station-lab 里的 doctor.py 检查我本机的小站开发与预览环境是否就绪。
+</pre><button class="copy">复制这段话</button></div>
 <nav class="next"><a href="#lessons">目录 ↑</a><a href="#publish">第 03 课 · 检查投稿条件 →</a></nav></article></details>
 <details class="chapter" id="publish"><summary><span class="num">03</span>投稿前检查什么？怎样确认作品已公开？</summary><article class="lesson"><p>先判断你想交给谁。如果只是把祝福送给朋友，第一课导出的网页就能用。想公开给抖音用户体验，才继续看这一课。</p>
 <h3>两条路线，分别看什么结果</h3>
@@ -1193,7 +1322,7 @@
         </div>
       </section>
       <div class="row" id="more"><h2>按需要找资料</h2></div>
-      <div class="library"><a href="letter.html">生日信 · 试做与保存</a><a href="night-cats/learn.html">猫旅馆 · 七轮 AI 对话</a><a href="night-cats/docs/atlas.jpg">动作图鉴 · 查 72 张小猫图</a><a href="https://github.com/CryoThrust/night-cats">原图与制作脚本 · 下载 PNG</a><a href="https://developer.open-douyin.com/interest-cards">官方入口 · 抖音兴趣卡</a><a href="https://creator.douyin.com/doubridge/portal/guide">官方指引 · 抖音小站</a><!-- more-resources --></div>
+      <div class="library"><a href="letter.html">生日信 · 试做与保存</a><a href="night-cats/learn.html">猫旅馆 · 七轮 AI 对话</a><a href="night-cats/docs/atlas.jpg">动作图鉴 · 查 72 张小猫图</a><a href="https://github.com/CryoThrust/night-cats">原图与制作脚本 · 下载 PNG</a><a href="https://github.com/CryoThrust/douyin-interest-card-station/tree/main/skills">开源 Skill · 下载制作与提质工作流</a><a href="https://developer.open-douyin.com/interest-cards">官方入口 · 抖音兴趣卡</a><a href="https://creator.douyin.com/doubridge/portal/guide">官方指引 · 抖音小站</a><!-- more-resources --></div>
     </main>
     <footer>
       <span>绒绒卡铺 · 非官方教程 · 2026 年 12 月 31 日核对</span>

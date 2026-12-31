@@ -26,7 +26,8 @@ const chapters = [
   ['a1', 'A1', 'a1-card', '兴趣卡怎么做？先设计卡面和落地页', [['a2', 'A2 · 看手机预览']]],
   ['a2', 'A2', 'a2-preview', '把兴趣卡放进练习项目，用手机验收', [['publish', '第 03 课 · 检查投稿条件']]],
   ['b1', 'B1', 'b1-cats', '跟 AI 做猫旅馆，从九宫格到 20 关', [['b2', 'B2 · 了解小站适配']]],
-  ['b2', 'B2', 'b2-station', '抖音小站怎么做？从网页到预览、打包', [['publish', '第 03 课 · 检查投稿条件']]],
+  ['b2', 'B2', 'b2-station', '抖音小站怎么做？从网页到预览、打包', [['b3', 'B3 · 全流程、提质与配套 Skill']]],
+  ['b3', 'B3', 'b3-station-pro', '抖音小站全流程、质量提升与配套 Skill', [['publish', '第 03 课 · 检查投稿条件']]],
   ['publish', '03', '03-publish', '投稿前检查什么？怎样确认作品已公开？', [['help', '遇到问题怎么问']]],
   ['help', '问答', '04-help', '找不到文件、图片不显示、预览没更新', [['practice', '练习写给 AI 的话']]],
 ]
@@ -73,6 +74,7 @@ const library = [
   ['night-cats/learn.html', '猫旅馆 · 七轮 AI 对话'],
   ['night-cats/docs/atlas.jpg', '动作图鉴 · 查 72 张小猫图'],
   ['https://github.com/CryoThrust/night-cats', '原图与制作脚本 · 下载 PNG'],
+  ['https://github.com/CryoThrust/douyin-interest-card-station/tree/main/skills', '开源 Skill · 下载制作与提质工作流'],
   ['https://developer.open-douyin.com/interest-cards', '官方入口 · 抖音兴趣卡'],
   ['https://creator.douyin.com/doubridge/portal/guide', '官方指引 · 抖音小站'],
 ]

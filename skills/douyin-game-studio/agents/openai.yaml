@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音小站原创小游戏"
+  short_description: "从首局体验设计到官方模拟器验收，制作、续做并归档竖屏原创小游戏"
+  default_prompt: "使用 $douyin-game-studio 阅读项目约束与游戏目录，按我本次的要求新做或续做一款抖音小站游戏，先设计首局体验，不上传、不发布。"

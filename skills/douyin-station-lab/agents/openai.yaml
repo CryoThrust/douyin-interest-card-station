@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音小站创作工坊"
+  short_description: "选出值得做的小站玩法，用模型制作图影音，验证首局并复盘流失"
+  default_prompt: "用 $douyin-station-lab 先查环境，再去 Astrocade 按解压类型找三款参考，试玩后选一款，写出原创首局试验，不扣费。"
