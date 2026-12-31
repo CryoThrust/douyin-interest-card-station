@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>抖音兴趣卡与抖音小站从 0 到 1 教程｜零基础跟 AI 做互动作品</title>
+    <meta
+      name="description"
+      content="第一次做抖音兴趣卡或抖音小站？先点三颗星做生日信，再学怎么和 AI 对话、读懂卡面和落地页、用免费素材做 20 关找猫游戏。含源码、预览、打包与投稿检查。"
+    />
+    <meta property="og:title" content="抖音兴趣卡与抖音小站 · 从 0 到 1" />
+    <meta property="og:description" content="先点亮三颗星，再用 AI 做一封信或一款 20 关找猫游戏。" />
+    <meta property="og:image" content="https://oakai.asia/rr-card/guide/night-cats/docs/gameplay.jpg" />
+    <link rel="icon" href="night-cats/assets/night/glasses-0.webp" />
+    <link rel="canonical" href="https://oakai.asia/rr-card/guide/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "抖音兴趣卡与抖音小站从 0 到 1",
+        "description": "用生日信和找猫游戏练习 AI 对话、互动设计、平台预览与投稿检查。",
+        "inLanguage": "zh-CN",
+        "provider": { "@type": "Organization", "name": "绒绒卡铺", "url": "https://oakai.asia/rr-card/" },
+        "url": "https://oakai.asia/rr-card/",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 14px;
+      }
+      body {
+        margin: 0;
+        background: #fffaf1;
+        color: #31293d;
+        font:
+          16px/1.76 system-ui,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      header,
+      main,
+      footer {
+        width: min(1060px, 92%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .right,
+      .brand,
+      .links,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        padding: 22px 0;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 19px;
+        letter-spacing: 0.05em;
+      }
+      .brand img {
+        width: 37px;
+        border-radius: 10px;
+        transform: rotate(-6deg);
+      }
+      a {
+        color: #624079;
+        text-underline-offset: 4px;
+      }
+      header a,
+      footer a,
+      .links a,
+      .route a,
+      .row a,
+      .next a {
+        font-weight: 650;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header a,
+      footer a {
+        font-size: 14px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      a,
+      button,
+      summary {
+        touch-action: manipulation;
+      }
+      :focus-visible {
+        outline: 3px solid #d47e1b;
+        outline-offset: 3px;
+      }
+      button {
+        border: 0;
+        color: inherit;
+        background: none;
+        padding: 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.14fr 1fr;
+        background: #f6e8d9;
+        border-radius: 30px;
+        overflow: hidden;
+        align-items: stretch;
+        isolation: isolate;
+      }
+      .intro {
+        padding: clamp(26px, 4.8vw, 52px);
+        align-self: center;
+      }
+      .kicker {
+        font-size: 14px;
+        font-weight: 750;
+        color: #91403f;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        font:
+          900 clamp(34px, 4.6vw, 52px)/1.27 'Songti SC',
+          serif;
+        letter-spacing: 0.02em;
+        margin: 14px 0 18px;
+      }
+      .intro p {
+        max-width: 24em;
+        color: #68504b;
+        margin-bottom: 24px;
+      }
+      .btn,
+      .copy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        background: #803c44;
+        border-radius: 13px;
+        color: #fff9ed;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: 720;
+        line-height: 1.5;
+      }
+      .btn:hover,
+      .copy:hover {
+        background: #622841;
+        text-decoration: none;
+      }
+      .links {
+        gap: 15px;
+        font-size: 15px;
+      }
+      .links a:not(.btn) {
+        color: #743848;
+      }
+      .demo {
+        padding: 27px 18px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #fff0cc;
+        background: radial-gradient(ellipse at bottom, #a67380, #483565 52%, #242344);
+        position: relative;
+      }
+      .demo strong {
+        font-size: 18px;
+        position: relative;
+      }
+      .demo small {
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.03em;
+      }
+      .sky {
+        position: relative;
+        width: min(100%, 295px);
+        aspect-ratio: 400/350;
+        margin: 9px auto 3px;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .star {
+        position: absolute;
+        width: 24%;
+        top: 23%;
+        left: 8%;
+        color: #75608d;
+        transition: 0.24s;
+      }
+      .star:nth-of-type(2) {
+        top: 0;
+        left: 38%;
+      }
+      .star:nth-of-type(3) {
+        left: 68%;
+      }
+      .star[aria-pressed='true'] {
+        color: #ffe178;
+        transform: rotate(8deg) translateY(-4px);
+        filter: drop-shadow(0 0 13px #ffce63);
+      }
+      #note {
+        position: absolute;
+        inset: 6% 1%;
+        border-radius: 17px;
+        background: repeating-linear-gradient(transparent 0 31px, #e2a47138 31px 32px), #fff8de;
+        color: #743445;
+        padding: 16px;
+        box-shadow: 0 13px 30px #20143980;
+        transform: rotate(-3deg);
+        align-content: center;
+      }
+      #note b {
+        font-size: 22px;
+      }
+      #note p {
+        margin: 9px 0;
+      }
+      #note a {
+        font-weight: 700;
+      }
+      #again {
+        margin-left: 10px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 31px);
+        line-height: 1.4;
+      }
+      h3 {
+        font-size: 22px;
+        line-height: 1.5;
+      }
+      .row {
+        margin: 38px 0 16px;
+        gap: 10px;
+      }
+      .row a,
+      .muted,
+      footer {
+        font-size: 14px;
+        color: #705664;
+      }
+      .routes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .route {
+        border-radius: 22px;
+        padding: 25px 27px;
+        display: grid;
+        grid-template-columns: 1fr 99px;
+        gap: 8px 12px;
+        align-items: center;
+        background: #f8e3df;
+      }
+      .route:nth-child(2) {
+        background: #ebe6f6;
+      }
+      .route:nth-child(2) .kicker {
+        color: #624079;
+      }
+      .route img,
+      .route svg {
+        width: 100%;
+        border-radius: 18px;
+        transform: rotate(6deg);
+      }
+      .route svg {
+        transform: rotate(-8deg);
+      }
+      .route p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-top: 5px;
+      }
+      .route h3 {
+        margin-top: 6px;
+      }
+      .route .links {
+        grid-column: 1/-1;
+        margin-top: 8px;
+      }
+      .route a:first-child {
+        color: #783345;
+      }
+      .route:nth-child(2) a {
+        color: #593d75;
+      }
+      .route a:last-child {
+        font-size: 14px;
+        text-decoration: underline;
+      }
+      .note {
+        font-size: 14px;
+        color: #755557;
+        margin: 14px 0;
+      }
+      .library {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 25px;
+      }
+      .library a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #503957;
+        padding: 10px 0;
+        border-bottom: 1px solid #e6d8c9;
+        font-weight: 620;
+        text-decoration: none;
+      }
+      .library a:after {
+        content: '↗';
+        margin-left: auto;
+      }
+      .library a:hover {
+        text-decoration: underline;
+      }
+      .library img {
+        width: 49px;
+        border-radius: 10px;
+      }
+      .library a:not(:has(img)) {
+        min-height: 62px;
+      }
+      .chapter {
+        border-top: 1px solid #ddcebd;
+      }
+      .chapter:last-child {
+        border-bottom: 1px solid #ddcebd;
+      }
+      .chapter summary {
+        list-style: none;
+        padding: 18px 6px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 720;
+        font-size: 18px;
+        line-height: 1.55;
+      }
+      .chapter summary::-webkit-details-marker {
+        display: none;
+      }
+      .chapter summary:after {
+        content: '＋';
+        margin-left: auto;
+        color: #8c4253;
+        font-size: 23px;
+      }
+      .chapter[open] summary:after {
+        content: '−';
+      }
+      .chapter summary:hover,
+      .chapter[open] summary {
+        color: #873744;
+      }
+      .num {
+        flex: none;
+        font: 750 15px/34px system-ui;
+        text-align: center;
+        width: 44px;
+        background: #f2e4d4;
+        border-radius: 10px;
+        color: #814142;
+      }
+      .chapter[id^='a'] .num {
+        background: #f8e3df;
+      }
+      .chapter[id^='b'] .num {
+        background: #ebe6f6;
+        color: #593d75;
+      }
+      .lesson {
+        max-width: 790px;
+        margin: 0 auto 28px;
+        line-height: 1.9;
+      }
+      .lesson p,
+      .lesson li {
+        margin: 12px 0;
+      }
+      .lesson h3 {
+        margin-top: 30px;
+      }
+      .lesson img {
+        width: 100%;
+        display: block;
+        border-radius: 12px;
+      }
+      .lesson ul,
+      .lesson ol {
+        padding-left: 1.3em;
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 540px;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      td,
+      th {
+        padding: 12px;
+        vertical-align: top;
+        text-align: left;
+        border-bottom: 1px solid #e4d8c8;
+      }
+      th {
+        color: white;
+        background: #514065;
+      }
+      code {
+        background: #f4e7d7;
+        padding: 0.12em 0.25em;
+        border-radius: 5px;
+        font-size: 0.94em;
+      }
+      blockquote {
+        border-left: 4px solid #e1a05e;
+        padding: 1px 18px;
+        background: #fff1df;
+        margin: 18px 0;
+      }
+      .prompt {
+        background: #efeaf6;
+        padding: 18px 22px;
+        border-radius: 16px;
+        margin: 20px 0;
+      }
+      .copy {
+        font-size: 14px;
+        padding: 10px 14px;
+        background: #523964;
+        margin-top: 15px;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        font: inherit;
+        overflow-wrap: anywhere;
+      }
+      .next {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 15px;
+        padding-top: 20px;
+      }
+      .next a {
+        background: #f6e6d8;
+        border-radius: 12px;
+        padding: 10px 15px;
+      }
+      footer {
+        padding: 26px 0 44px;
+        border-top: 1px solid #d9cabc;
+        margin-top: 44px;
+      }
+      #practice {
+        background: #e9f0e6;
+        border-radius: 18px;
+        padding: 22px 26px;
+        margin-top: 26px;
+      }
+      #practice label {
+        display: block;
+        font-size: 14px;
+        margin: 14px 0 7px;
+        font-weight: 650;
+      }
+      #practice input {
+        background: #fffdf8;
+        border: 1px solid #a69a93;
+        padding: 10px 12px;
+        border-radius: 9px;
+        min-width: 0;
+        width: 100%;
+        color: #342642;
+      }
+      #practice .prompt {
+        margin-bottom: 0;
+        background: #fffdf8;
+      }
+      #practice .muted {
+        margin-top: 8px;
+      }
+      #practice h3 {
+        margin: 0;
+      }
+      #practice code {
+        background: none;
+      }
+      #practice .copy {
+        margin-right: 14px;
+      }
+      #practice .links {
+        margin-top: 10px;
+      }
+      .jump {
+        font-size: 14px;
+      }
+      .jump a {
+        display: inline-block;
+        margin-right: 12px;
+      }
+      #status {
+        min-height: 26px;
+      }
+      #demoTitle {
+        font-size: 18px;
+      }
+      @media (max-width: 750px) {
+        .hero,
+        .routes,
+        .library {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          border-radius: 22px;
+        }
+        .intro {
+          padding: 23px;
+        }
+        .intro p {
+          margin-bottom: 16px;
+          font-size: 15px;
+        }
+        h1 {
+          font-size: 36px;
+          margin: 7px 0 10px;
+        }
+        .demo {
+          padding: 17px;
+        }
+        .sky {
+          width: 220px;
+          margin: 5px 0;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .brand img {
+          width: 29px;
+        }
+        header {
+          padding: 14px 0;
+        }
+        .right {
+          gap: 12px;
+        }
+        header,
+        footer {
+          gap: 10px;
+        }
+        .row {
+          margin: 26px 0 12px;
+        }
+        .route {
+          padding: 20px;
+          grid-template-columns: 1fr 80px;
+        }
+        .routes {
+          gap: 12px;
+        }
+        .lesson h3,
+        .route h3 {
+          font-size: 20px;
+        }
+        .chapter summary {
+          gap: 10px;
+          font-size: 16px;
+          padding: 15px 0;
+        }
+        .prompt,
+        #practice {
+          padding: 16px;
+        }
+        .links {
+          gap: 12px;
+        }
+        .btn {
+          font-size: 15px;
+          padding: 11px 15px;
+        }
+        #note {
+          padding: 12px;
+          font-size: 14px;
+        }
+        #note b {
+          font-size: 18px;
+        }
+        .library a {
+          font-size: 15px;
+        }
+        .table {
+          overflow: visible;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          min-width: 0;
+        }
+        thead {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          overflow: hidden;
+        }
+        tr {
+          background: #f5ebde;
+          margin: 12px 0;
+          padding: 10px 15px;
+          border-radius: 13px;
+        }
+        td {
+          padding: 5px 0;
+          border: none;
+        }
+        td:first-child {
+          font-weight: 720;
+          color: #794145;
+        }
+        td:not(:first-child):before {
+          content: attr(data-label);
+          display: block;
+          font-weight: 600;
+          color: #6c5366;
+          font-size: 13px;
+        }
+        .next a {
+          padding: 10px;
+        }
+        .lesson {
+          font-size: 16px;
+        }
+        .num {
+          width: 37px;
+          line-height: 30px;
+        }
+        footer {
+          display: block;
+        }
+        footer a {
+          margin-right: 15px;
+        }
+      }
+      @media (max-width: 380px) {
+        .right {
+          gap: 9px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .intro {
+          padding: 18px;
+        }
+        .intro h1 {
+          font-size: 31px;
+        }
+        .right a {
+          font-size: 13px;
+        }
+        .route {
+          grid-template-columns: 1fr 62px;
+        }
+        .route h3 {
+          font-size: 18px;
+        }
+        .route .links {
+          gap: 8px;
+        }
+        .route a,
+        .route a:last-child {
+          font-size: 13px;
+        }
+        .links {
+          font-size: 14px;
+        }
+        .btn {
+          padding: 10px 12px;
+        }
+        header .brand {
+          font-size: 15px;
+        }
+        .brand img {
+          width: 25px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+    <!-- site-head -->
+  </head>
+  <body>
+    <header id="top">
+      <div class="brand"><img src="night-cats/assets/night/glasses-0.webp" alt="" />绒绒卡铺</div>
+      <nav class="right">
+        <a href="#lessons">课程目录</a><a href="#help">查问题</a
+        ><a href="https://github.com/CryoThrust/douyin-interest-card-station">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="kicker">从 0 到 1　/　零基础互动创作课</div>
+          <h1>抖音兴趣卡<br />与抖音小站</h1>
+          <p>先点亮三颗星，拆开一封生日信。再选一个喜欢的作品，跟 AI 一步步做出来。</p>
+          <div class="links">
+            <a class="btn" href="#first">开始第 1 课　→</a><a href="#routes">我想先选方向 ↓</a>
+          </div>
+        </div>
+        <div class="demo">
+          <strong id="demoTitle">试一试，点亮三颗星</strong>
+          <!-- interactive-letter -->
+          <div>
+            <small id="status" aria-live="polite">已点亮 0 / 3</small
+            ><button id="again" hidden>再拆一次</button>
+          </div>
+        </div>
+      </section>
+      <div class="row" id="routes">
+        <h2>你想做哪一种？</h2>
+        <a href="#talk">不会跟 AI 说？从这里学 →</a>
+      </div>
+      <div class="routes">
+        <section class="route">
+          <div>
+            <div class="kicker">A　抖音兴趣卡</div>
+            <h3>点星星，拆开一封信</h3>
+            <p>学会设计卡面和落地页，让人一看就知道该点哪里。</p>
+          </div>
+          <!-- envelope -->
+          <div class="links">
+            <a href="#a1">跟做生日信 →</a><a target="_blank" rel="noopener" href="letter.html">先玩一下 ↗</a>
+          </div>
+        </section>
+        <section class="route">
+          <div>
+            <div class="kicker">B　抖音小站</div>
+            <h3>找小猫，连闯 20 关</h3>
+            <p>用 72 张猫图出题，学做推荐页和详情页。</p>
+          </div>
+          <img alt="睁着眼睛的小猫" src="night-cats/assets/night/awake-0.webp" />
+          <div class="links">
+            <a href="#b1">跟做猫旅馆 →</a
+            ><a target="_blank" rel="noopener" href="night-cats/index.html#314159">先玩一下 ↗</a>
+          </div>
+        </section>
+      </div>
+      <p class="note">
+        两个案例都可以在浏览器里练习。要在抖音预览或发布，还需要使用对应的官方工具和本人账号。
+      </p>
+      <div class="row" id="lessons">
+        <h2>课程目录</h2>
+        <a href="https://oakai.asia/rr-card/guide/douyin-course.zip">下载整套教程和素材 ↓</a>
+      </div>
+      <p class="muted" style="margin-bottom: 14px">
+        先上 01、02 两课，再选 A 或 B。做完一条路线就可以去第 03 课。
+      </p>
+      <div id="chapters"><!-- chapters --></div>
+      <section id="practice">
+        <h3>练一练，把一句愿望变成给 AI 的要求</h3>
+        <p class="muted">改掉下面这句话，看看给 AI 的话怎么变。这里不会把文字发给 AI。</p>
+        <label for="wish">三颗星点亮后，你想说什么？</label
+        ><input maxlength="60" id="wish" value="等下次天晴，我们一起去看海。" />
+        <div class="prompt">
+          <pre id="words"></pre>
+          <button class="copy">复制这段话</button><a href="#talk">这句话发到哪里？</a>
+        </div>
+      </section>
+      <div class="row" id="more"><h2>按需要找资料</h2></div>
+      <div class="library"><!-- library --></div>
+    </main>
+    <footer>
+      <span>绒绒卡铺 · 非官方教程 · 2026 年 12 月 31 日核对</span>
+      <div class="links">
+        <a href="https://oakai.asia/rr-card/">绒绒卡铺首页</a
+        ><a href="https://github.com/CryoThrust/douyin-interest-card-station">源码与许可</a
+        ><a href="#top">回到顶部 ↑</a>
+      </div>
+    </footer>
+    <script>
+      const one = (id) => document.getElementById(id)
+      const stars = Array.from(document.querySelectorAll('.star'))
+      function refresh() {
+        const n = stars.filter((star) => star.getAttribute('aria-pressed') === 'true').length
+        for (const star of stars) star.hidden = n === 3
+        one('status').textContent = n === 3 ? '已点亮 3 / 3' : `已点亮 ${n} / 3`
+        one('note').hidden = n !== 3
+        one('again').hidden = n !== 3
+        one('demoTitle').textContent = n === 3 ? '你拆开了第一封信！' : '试一试，点亮三颗星'
+        if (n === 3) one('note').focus({ preventScroll: true })
+      }
+      for (const star of stars)
+        star.onclick = () => {
+          star.setAttribute('aria-pressed', 'true')
+          refresh()
+        }
+      one('again').onclick = () => {
+        stars.forEach((s) => s.setAttribute('aria-pressed', 'false'))
+        refresh()
+        stars[0].focus({ preventScroll: true })
+      }
+      function show(id) {
+        const target = one(id)
+        if (!target) return
+        if (target.matches('details')) {
+          target.open = true
+          target.querySelector('summary').focus({ preventScroll: true })
+        }
+        target.scrollIntoView({ block: 'start' })
+      }
+      for (const link of document.querySelectorAll('a[href^="#"]'))
+        link.onclick = (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+          if (location.hash === link.hash) {
+            event.preventDefault()
+            show(link.hash.slice(1))
+          }
+        }
+      window.addEventListener('hashchange', () => show(location.hash.slice(1)))
+      window.addEventListener('load', () => {
+        if (location.hash) show(location.hash.slice(1))
+      })
+      function compose() {
+        const wish = one('wish').value.trim() || '生日快乐！'
+        one('words').textContent =
+          `请做一个本地单文件网页 index.html。画面里有三颗星和一封信。点星星时变金色，同一颗只算一次。三颗都亮起后才显示“${wish}”。点“再拆一次”就恢复为 0 / 3。断网也要能玩，不上传、不发布。请写好文件并告诉我怎么打开。`
+      }
+      one('wish').oninput = compose
+      compose()
+      for (const button of document.querySelectorAll('.copy')) {
+        let timer
+        button.onclick = async () => {
+          const pre = button.previousElementSibling
+          try {
+            await navigator.clipboard.writeText(pre.textContent.trim())
+            button.textContent = '已复制'
+          } catch {
+            const r = document.createRange()
+            r.selectNodeContents(pre)
+            const sel = window.getSelection()
+            sel.removeAllRanges()
+            sel.addRange(r)
+            button.textContent = '请手动复制选中文字'
+          }
+          clearTimeout(timer)
+          timer = setTimeout(() => (button.textContent = '复制这段话'), 2600)
+        }
+      }
+    </script>
+  </body>
+</html>

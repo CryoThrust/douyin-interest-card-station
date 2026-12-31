@@ -1,0 +1,8 @@
+解压整个文件夹，双击最外面的 index.html，点「开始第 1 课」。
+
+只想做一封信，打开 letter.html。
+想边玩边学，打开 night-cats 里的 index.html 玩找猫，再打开同目录的 learn.html 学着做。
+想查素材，打开 night-cats/docs/atlas.jpg，按图在 night-cats/assets 里找文件。
+
+两个例子都能在电脑浏览器里玩。请保留完整文件夹，不要把这份学习包直接上传到抖音。
+在线课本 https://oakai.asia/rr-card/guide/
